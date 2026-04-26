@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Events | Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#f8f7f3;color:#2c2c2c;line-height:1.6;}
+
+/* NAVBAR */
+nav{background:#fff;padding:15px 30px;position:fixed;width:100%;z-index:999;top:0;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+nav .nav-container{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:auto;}
+nav .nav-container a.logo{display:flex;align-items:center;text-decoration:none;color:#c59d5f;}
+nav .nav-container a.logo img{height:50px;margin-right:10px;}
+nav .nav-container a.logo span{font-size:1.5rem;font-weight:700;letter-spacing:1px;}
+nav ul{display:flex;list-style:none;gap:30px;}
+nav ul li a{text-decoration:none;color:#2c2c2c;font-weight:600;transition:0.3s;}
+nav ul li a:hover{color:#c59d5f;}
+
+/* HERO */
+.hero{background:url('assets/booking-bg.jpg') no-repeat center/cover;height:50vh;display:flex;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;margin-top:80px;}
+.hero::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);}
+.hero-content{position:relative;max-width:900px;z-index:2;}
+.hero h1{font-size:2.5rem;color:#c59d5f;text-transform:uppercase;letter-spacing:2px;text-shadow:0 4px 10px rgba(0,0,0,0.6);opacity:0;transform:translateY(20px);transition:1s ease;}
+.hero p{color:#fff;font-size:1.2rem;margin-top:15px;text-shadow:0 2px 6px rgba(0,0,0,0.6);opacity:0;transform:translateY(20px);transition:1.2s ease;}
+
+/* FORM SECTION */
+section{padding:80px 20px 60px;max-width:800px;margin:auto;opacity:0;transform:translateY(20px);transition:1s ease;}
+.section-title{text-align:center;margin-bottom:40px;}
+.section-title h2{color:#c59d5f;font-size:2.5rem;margin-bottom:10px;position:relative;}
+.section-title h2::after{content:'';width:80px;height:3px;background:#c59d5f;display:block;margin:10px auto 0;}
+
+form{background:#fff;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.05);}
+form input, form textarea, form select{width:100%;padding:12px 15px;margin-bottom:15px;border:1px solid #ccc;border-radius:10px;font-size:1rem;}
+form input:focus, form textarea:focus, form select:focus{border-color:#c59d5f;outline:none;}
+form button{padding:12px 30px;background:#c59d5f;color:#fff;border:none;border-radius:50px;font-size:1rem;font-weight:600;cursor:pointer;transition:0.3s;}
+form button:hover{background:#b08b4f;}
+
+/* CONTACT CTA */
+.contact-info{margin-top:20px;text-align:center;}
+.contact-info p{margin:5px 0;opacity:0.9;}
+.contact-info a{color:#c59d5f;text-decoration:none;}
+.contact-info a:hover{text-decoration:underline;}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;background:#fff;color:#c59d5f;box-shadow:0 -2px 10px rgba(0,0,0,0.05);}
+
+/* RESPONSIVE */
+@media(max-width:768px){.hero h1{font-size:2rem;}.hero p{font-size:1rem;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <img src="assets/logo.png" alt="Luxury Events Logo">
+            <span>Luxury Events</span>
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Book Your Event</h1>
+        <p>Secure your dream event with our premium services.</p>
+    </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section>
+    <div class="section-title"><h2>Booking Form</h2></div>
+    <form action="mailto:info@luxuryevents.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <select name="package" required>
+            <option value="">Select Package</option>
+            <option value="starter">Starter</option>
+            <option value="professional">Professional</option>
+            <option value="elite">Elite</option>
+            <option value="ultimate">Ultimate</option>
+        </select>
+        <textarea name="message" rows="5" placeholder="Event Details / Message"></textarea>
+        <button type="submit">Submit Booking</button>
+    </form>
+
+    <div class="contact-info">
+        <p>Email: <a href="mailto:info@luxuryevents.com">info@luxuryevents.com</a></p>
+        <p>WhatsApp: <a href="https://wa.me/919876543210">Chat Now</a></p>
+        <p>Phone: +91 98765 43210</p> 
+        <h3><p>Feel free to contact us any time</p></h3>   
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>© 2026 | Luxury Events. Crafted with precision.</footer>
+
+<script>
+// Scroll animations
+const sections=document.querySelectorAll('section,.hero-content');
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.style.opacity=1;
+            entry.target.style.transform='translateY(0)';
+        }
+    });
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+
+// Hero animation
+window.addEventListener('load',()=>{
+    const h1=document.querySelector('.hero h1');
+    const p=document.querySelector('.hero p');
+    setTimeout(()=>{h1.style.opacity=1;h1.style.transform='translateY(0)';},200);
+    setTimeout(()=>{p.style.opacity=1;p.style.transform='translateY(0)';},500);
+});
+</script>
+
+</body>
+</html>
